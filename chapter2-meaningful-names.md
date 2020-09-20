@@ -96,6 +96,37 @@ for (int j=0; j < NUMBER_OF_TASKS; j++) {
 }
 ```
 The intentionally named code makes for a longer function,but consider how much easier it will be to find `WORK_DAYS_PER_WEEK` than to find all the places where 5 was used. 
+### Avoid Encodings
+Encoded names are seldom pronounceable and are easy to mis-type.    
+**Hungarian Notation**    
+前缀[Prefix]      
+p－指针    
+rg－集合   
+c－计数器   
+h－句柄    
+In modern languages we have much richer type systems, and the compilers remember and enforce the types.    
+**Member Prefixes**   
+You don't need to prefix member variables with m_ anymore.    
+Compare
+```java
+public class Part {
+  private String m_dsc; // The textual description
+  void setName(String name) {
+  m_dsc = name;
+  }
+}
+```
+to
+```java
+public class Part {
+  String description;
+  void setDescription(String description) {
+  this.description = description;
+  }
+}
+```
+
+
 
  
 
