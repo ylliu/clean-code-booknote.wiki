@@ -125,8 +125,51 @@ public class Part {
   }
 }
 ```
+### Avoid Mental Mapping
+In most other contexts a single-letter name is a poor choice; it’s just a place
+holder that the reader must mentally map to the actual concept. There can be no worse reason for using the name c than because a and b were already taken.
+One difference between a smart programmer and a professional programmer is that the professional programmer understands that clarity is king. 
+### Class Names
+Classes and objects should have noun or noun phrase names like `Customer`, `WikiPage`,
+`Account`, and `AddressParser`. Avoid words like `Manager`, `Processor`, `Data`, or `Info` in the nameof a class. A class name should not be a verb.
+### Method Names
+Methods should have verb or verb phrase names like `postPayment`,`deletePage`,or `save`.Accessors,mutators,and predicates should be named for their value and prefixed with `get`,`set`,and `is`.
+```java
+  string name = employee.getName();
+  customer.setName("mike");
+  if(paycheck.isPosted()) ...
+```
+### Don't be cute
+`DeleteItems` is a better name than `HolyHandGrenade`.    
+Say what you mean.Mean what you say.    
+### Pick One Word per Concept.
+Pick one word for one abstract concept and stick with it.    
+It's confusing to have `fetch`,`retrieve`,and `get`.
+Likewise,it's confusing to have a `controller` and `manager` and a `driver` in the same code base.  
+A consistent lexicon is a great boon to the programmer who must use you code.  
+### Don't Pun
+Now let’s say we are writing a
+new class that has a method that puts its single parameter into a collection. Should we call
+this method `add`? It might seem consistent because we have so many other add methods,
+but in this case, the semantics are different, so we should use a name like `insert` or `append`
+instead. To call the new method add would be a pun.
+### Use solution Domain Names
+Go ahead and use computer science (CS) terms, algorithm names, pattern names, math terms, and so forth.
+The name AccountVisitor means a great deal to a programmer who is familiar with
+the VISITOR pattern. What programmer would not know what a JobQueue was?
+### Use Problem Domain Names   
+The code that has more to do with problem domain concepts
+should have names drawn from the problem domain.
 
-
+### Adding meaningful Names
+Imagine that you have variables named `firstName`, `lastName`, `street`, `houseNumber`, `city`,
+`state`, and `zipcode`. Taken together it’s pretty clear that they form an address. But what if
+you just saw the `state` variable being used alone in a method? Would you automatically
+infer that it was part of an address?
+You can add context by using prefixes: `addrFirstName`, `addrLastName`, `addrState`, and so
+on. At least readers will understand that these variables are part of a larger structure. Of
+course, a better solution is to create a class named `Address`. Then, even the compiler knows
+that the variables belong to a bigger concept.
 
  
 
