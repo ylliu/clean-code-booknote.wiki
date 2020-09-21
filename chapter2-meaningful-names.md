@@ -170,7 +170,99 @@ You can add context by using prefixes: `addrFirstName`, `addrLastName`, `addrSta
 on. At least readers will understand that these variables are part of a larger structure. Of
 course, a better solution is to create a class named `Address`. Then, even the compiler knows
 that the variables belong to a bigger concept.
+```
+#include <iostream>
+#include <string>
+using namespace std;
+void printGuessStatistics(char candidate, int count) {
+	string number;
+	string verb;
+	string pluralModifier;
+	if (count == 0) {
+		number = "no";
+		verb = "are";
+		pluralModifier = "s";
+	} else if (count == 1) {
+		number = "1";
+		verb = "is";
+		pluralModifier = "";
+	} else {
+		number = to_string(count);
+		verb = "are";
+		pluralModifier = "s";
+	}
+	std::cout<<"There "<<verb<< " "<<number<<" "<<candidate<<pluralModifier<<std::endl;
+}
 
- 
+
+int main ()
+{
+	printGuessStatistics('q',3);
+    return 0;
+}
+```
+to
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+class GuessStatisticsMessage
+{
+public:
+	GuessStatisticsMessage(){};
+	~GuessStatisticsMessage(){};
+public:
+	string make(char candidate, int count) {
+		createPluralDependentMessageParts(count);	
+		return "There "+verb +" "+number+" "+candidate+pluralModifier;  
+	}
+private:
+	void thereAreNoLetters(){
+		number = "no";
+		verb = "are";
+		pluralModifier = "s";
+	} 
+	void thereIsOneLetter(){
+		number = "1";
+		verb = "is";
+		pluralModifier = "";
+	}
+	void thereAreManyLetters(int count){
+		number = to_string(count);
+		verb = "are";
+		pluralModifier = "s";
+	} 
+	void createPluralDependentMessageParts(int count) {
+		if (count == 0) {
+			thereAreNoLetters();
+		} else if (count == 1) {
+			thereIsOneLetter();
+		} else {
+			thereAreManyLetters(count);
+		}
+	}
+private:
+	string number;
+	string verb;
+	string pluralModifier;
+
+};
+
+
+int main ()
+{
+	GuessStatisticsMessage guess_message;
+	std::cout<<guess_message.make('t',10)<<std::endl;
+    return 0;
+}
+```
+### Don't Add Gratuitous Context
+In an imaginary application called “Gas Station Deluxe,” it is a bad idea to prefix every
+class with GSD. 
+The names accountAddress and customerAddress are fine names for instances of the
+class Address but could be poor names for classes. Address is a fine name for a class. If I
+need to differentiate between MAC addresses, port addresses, and Web addresses, I might
+consider PostalAddress, MAC, and URI. The resulting names are more precise, which is the
+point of all naming
 
 
