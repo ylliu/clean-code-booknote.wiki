@@ -121,4 +121,17 @@ return df;
 }
 ```
 这样可以避免一些过于追求效率的程序员使用静态初始化的方式，这样的注释也是非常合理的。
-
+#### TODO Comments
+Todo可能是为了表明以后将要做的时期，但因为某些原因现在还不能做，但是不能把这个当成留着坏代码的理由
+#### Amplification
+有的时候注释是为了加强某句容易被忽略代码的重要性
+```java
+String listItemContent = match.group(3).trim();
+// the trim is real important. It removes the starting
+// spaces that could cause the item to be recognized
+// as another list.
+new ListItemWidget(this, listItemContent, this.level + 1);
+return buildList(text.substring(match.end()));
+```
+#### Javadocs in Public APIs
+如果你写的是公开的API接口，那么一定要注意写好docs,没有API文档说明，开发会很困难，但也同时要保持警惕，文档也和注释一样，可能欺骗你
