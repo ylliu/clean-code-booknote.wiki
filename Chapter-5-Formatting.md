@@ -54,3 +54,32 @@ public String render() throws Exception {
  }
 }
 ```
+### Vertical Density
+垂直方向上的空行分割了概念，垂直方向的Density表示紧相关，关联性很强的代码应该出现在一起，而不被其他注释或者空行等分开
+```java
+public class ReporterConfig {
+
+/**
+* The class name of the reporter listener
+*/
+private String m_className;
+
+/**
+* The properties of the reporter listener
+*/
+private List<Property> m_properties = new ArrayList<Property>();
+
+public void addProperty(Property property) {
+  m_properties.add(property);
+}
+```
+对比下面的
+```java
+public class ReporterConfig {
+  private String m_className;
+  private List<Property> m_properties = new ArrayList<Property>();
+  public void addProperty(Property property) {
+  m_properties.add(property);
+}
+```
+第二个一下子就能看出代码的意图（eye-full）有两个变量和一个方法，而第一个需要眼睛或者头动好几下才能达到相同的理解程序。    
