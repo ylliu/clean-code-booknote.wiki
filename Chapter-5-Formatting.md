@@ -83,3 +83,7 @@ public class ReporterConfig {
 }
 ```
 第二个一下子就能看出代码的意图（eye-full）有两个变量和一个方法，而第一个需要眼睛或者头动好几下才能达到相同的理解程序。    
+### Vertical Distance
+紧密相关的概念不应该被分割到不同的文件中，这样会导致别人在阅读代码的时候来来回回跳转，这会降低代码的可读性
+#### Variable Declarations
+
