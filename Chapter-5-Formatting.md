@@ -1,1 +1,56 @@
 1.我们应该设置一套规则用于管理代码的风格，一个小组应该设置唯一一套规则，以便于一些自动化工具可以帮助你应用这些规则
+## The purpose of formatting
+代码格式很重要，因为它关乎沟通，而沟通是一名专业开发人员的第一要义，而不是可工作的软件，代码的实现可以以后修改，但是格式一旦定了基调，以后就很难改了。
+## Vertical Formatting
+文件的行数应该不超过200行，最大不能超过500行，小的文件相比于大的文件更容易被人理解
+### The Newspaper MetaPhor
+我们的源代码应该像报纸一样，文件名称简洁但是具有解释性。越往下读越详细。
+### Vertical Openness Between Concepts
+在概念与概念之间用空行分开
+```java
+package fitnesse.wikitext.widgets;
+
+import java.util.regex.*;
+
+public class BoldWidget extends ParentWidget {
+  public static final String REGEXP = "'''.+?'''";
+  private static final Pattern pattern = Pattern.compile("'''(.+?)'''",
+  Pattern.MULTILINE + Pattern.DOTALL
+);
+
+public BoldWidget(ParentWidget parent, String text) throws Exception {
+  super(parent);
+  Matcher match = pattern.matcher(text);
+  match.find();
+  addChildWidgets(match.group(1));
+}
+
+public String render() throws Exception {
+  StringBuffer html = new StringBuffer("<b>");
+  html.append(childHtml()).append("</b>");
+  return html.toString();
+ }
+}
+```
+如果把这些空格去掉，看起来就显得一团糟，因此垂直方向上的分割具有深远的影响
+```java
+package fitnesse.wikitext.widgets;
+import java.util.regex.*;
+public class BoldWidget extends ParentWidget {
+  public static final String REGEXP = "'''.+?'''";
+  private static final Pattern pattern = Pattern.compile("'''(.+?)'''",
+  Pattern.MULTILINE + Pattern.DOTALL
+);
+public BoldWidget(ParentWidget parent, String text) throws Exception {
+  super(parent);
+  Matcher match = pattern.matcher(text);
+  match.find();
+  addChildWidgets(match.group(1));
+}
+public String render() throws Exception {
+  StringBuffer html = new StringBuffer("<b>");
+  html.append(childHtml()).append("</b>");
+  return html.toString();
+ }
+}
+```
